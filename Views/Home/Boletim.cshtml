@@ -1,0 +1,73 @@
+@{
+    ViewData["Title"] = "Boletim";
+
+    List<string> disciplinas = ViewBag.Disciplinas;
+    List<double> notas = ViewBag.Notas;
+
+    double soma = 0;
+}
+
+<h1>Boletim de Notas</h1>
+
+<table border="1">
+    <tr>
+        <th>Disciplina</th>
+        <th>Nota</th>
+        <th>Status</th>
+        <th>Classificação</th>
+    </tr>
+
+    @for (int i = 0; i < disciplinas.Count; i++)
+    {
+        soma += notas[i];
+
+        string status;
+        string cor;
+
+        if (notas[i] >= 6)
+        {
+            status = "Aprovado";
+            cor = "green";
+        }
+        else
+        {
+            status = "Reprovado";
+            cor = "red";
+        }
+
+        string classificacao;
+
+        switch (notas[i])
+        {
+            case >= 9:
+                classificacao = "A";
+                break;
+
+            case >= 7:
+                classificacao = "B";
+                break;
+
+            case >= 5:
+                classificacao = "C";
+                break;
+
+            default:
+                classificacao = "D";
+                break;
+        }
+
+        <tr>
+            <td>@disciplinas[i]</td>
+            <td>@notas[i]</td>
+            <td style="color:@cor">@status</td>
+            <td>@classificacao</td>
+        </tr>
+    }
+</table>
+
+@{
+    double media = soma / notas.Count;
+}
+
+<h3>Média Geral: @media</h3>
+
